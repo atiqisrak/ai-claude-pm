@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PM Skills Cheatsheet — Atiq Israk</title>
+  
+  <!-- SEO & Branding Metadata -->
+  <meta name="description" content="PM Skills Cheatsheet by Atiq Israk — A curated, premium interactive Bento-styled cheatsheet of advanced product management prompts and slash commands for Claude."/>
+  <meta name="keywords" content="Atiq Israk, PM Skills, Product Management, Claude Prompts, PM Cheatsheet, Bento Design, ai-claude-pm, RICE, JTBD, OKRs, product roadmap, product manager templates"/>
+  <meta name="author" content="Atiq Israk"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://github.com/atiqisrak/ai-claude-pm"/>
+
+  <!-- Generative Engine Optimization (GEO) Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ai-claude-pm",
+    "alternateName": "PM Skills Cheatsheet",
+    "url": "https://github.com/atiqisrak/ai-claude-pm",
+    "description": "A curated, premium interactive Bento-styled cheatsheet of advanced product management prompts and slash commands for Claude, designed by Atiq Israk.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "license": "https://opensource.org/licenses/MIT",
+    "creator": {
+      "@type": "Person",
+      "name": "Atiq Israk",
+      "url": "https://atiqisrak.vercel.app/"
+    },
+    "featureList": [
+      "Fuzzy search indexer of PM skills",
+      "One-click copy to clipboard",
+      "Dark and Light theme switching",
+      "Structured Claude slash commands",
+      "Responsive Bento grid layout"
+    ]
+  }
+  </script>
+
+  <!-- Open Graph / Facebook Sharing -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="PM Skills Cheatsheet — Atiq Israk"/>
+  <meta property="og:description" content="A curated, premium interactive Bento-styled cheatsheet of advanced product management prompts and slash commands for Claude."/>
+  <meta property="og:url" content="https://github.com/atiqisrak/ai-claude-pm"/>
+  <meta property="og:site_name" content="ai-claude-pm"/>
+
+  <!-- Twitter Card Sharing -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="PM Skills Cheatsheet — Atiq Israk"/>
+  <meta name="twitter:description" content="A curated, premium interactive Bento-styled cheatsheet of advanced product management prompts and slash commands for Claude."/>
+
+  <!-- Intelligent SVG Favicon (Gradient-styled PM initials) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B6EE8'/%3E%3Cstop offset='100%25' stop-color='%236B4EE8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='30' fill='url(%23grad)'/%3E%3Ctext x='50%25' y='65%25' font-family='system-ui, -apple-system, sans-serif' font-weight='900' font-size='50' fill='white' text-anchor='middle'%3EPM%3C/text%3E%3C/svg%3E"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Parallax orbs -->
+  <div class="bg-orbs" id="bgOrbs">
+    <div class="orb orb-1" id="orb1"></div>
+    <div class="orb orb-2" id="orb2"></div>
+    <div class="orb orb-3" id="orb3"></div>
+    <div class="orb orb-4" id="orb4"></div>
+  </div>
+
+  <!-- Top nav -->
+  <nav class="topnav">
+    <div class="nav-logo-zone">
+      <div class="logo-mark">PM</div>
+      <span class="logo-text">ai-claude-pm</span>
+      <span class="logo-badge">v0.2.0</span>
+    </div>
+    <div class="nav-body">
+      <button class="nav-toggle" id="sidebarToggle" title="Toggle sidebar"><i class="ph ph-sidebar-simple"></i></button>
+      <div class="nav-search">
+        <i class="ph ph-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search skills, use cases, authors, keywords…" autocomplete="off" spellcheck="false"/>
+        <button class="search-clear" id="searchClear" title="Clear"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="themeToggle" title="Toggle theme"><i class="ph ph-sun"></i></button>
+        <a class="nav-avatar" href="https://atiqisrak.vercel.app/" target="_blank" title="Atiq Israk" style="text-decoration:none;">AI</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- App shell -->
+  <div class="app-shell" id="appShell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-inner">
+
+        <!-- Stats -->
+        <div class="sidebar-stats">
+          <div class="ss-row">
+            <div class="ss-item"><div class="ss-val">28</div><div class="ss-lbl">Skills</div></div>
+            <div class="ss-item"><div class="ss-val">9</div><div class="ss-lbl">Commands</div></div>
+            <div class="ss-item"><div class="ss-val">5</div><div class="ss-lbl">Clusters</div></div>
+          </div>
+        </div>
+
+        <div class="nav-group-lbl">Categories</div>
+
+        <a class="nav-item active" data-cat="all" data-label="All Skills" href="#" onclick="return filterCat('all',this)">
+          <i class="ph ph-squares-four"></i><span class="nav-item-text">All Skills</span>
+          <span class="nav-item-count" id="cnt-all">37</span>
+        </a>
+        <a class="nav-item" data-cat="core" data-label="Core PM" href="#" onclick="return filterCat('core',this)">
+          <i class="ph ph-file-text"></i><span class="nav-item-text">Core PM</span>
+          <span class="nav-item-count" id="cnt-core">6</span>
+        </a>
+        <a class="nav-item" data-cat="strategy" data-label="Strategy" href="#" onclick="return filterCat('strategy',this)">
+          <i class="ph ph-target"></i><span class="nav-item-text">Strategy</span>
+          <span class="nav-item-count" id="cnt-strategy">8</span>
+        </a>
+        <a class="nav-item" data-cat="growth" data-label="Growth" href="#" onclick="return filterCat('growth',this)">
+          <i class="ph ph-trend-up"></i><span class="nav-item-text">Growth</span>
+          <span class="nav-item-count" id="cnt-growth">6</span>
+        </a>
+        <a class="nav-item" data-cat="research" data-label="Research" href="#" onclick="return filterCat('research',this)">
+          <i class="ph ph-flask"></i><span class="nav-item-text">Research</span>
+          <span class="nav-item-count" id="cnt-research">7</span>
+        </a>
+        <a class="nav-item" data-cat="people" data-label="People" href="#" onclick="return filterCat('people',this)">
+          <i class="ph ph-users"></i><span class="nav-item-text">People</span>
+          <span class="nav-item-count" id="cnt-people">1</span>
+        </a>
+
+        <div class="nav-group-lbl">Commands</div>
+        <a class="nav-item" data-cat="command" data-label="Slash Commands" href="#" onclick="return filterCat('command',this)">
+          <i class="ph ph-terminal"></i><span class="nav-item-text">Slash Commands</span>
+          <span class="nav-item-count" id="cnt-command">9</span>
+        </a>
+
+        <div class="nav-group-lbl">Quick Tips</div>
+        <a class="nav-item" data-label="About" href="#" onclick="return scrollToSection('about')">
+          <i class="ph ph-info"></i><span class="nav-item-text">About</span>
+        </a>
+
+      </div>
+      <div class="sidebar-footer">
+        <a class="sidebar-profile" href="https://atiqisrak.vercel.app/" target="_blank" style="text-decoration:none;color:inherit;">
+          <div class="nav-avatar" style="width:32px;height:32px;font-size:12px;flex-shrink:0;">AI</div>
+          <div class="profile-info">
+            <span class="profile-name">Atiq Israk</span>
+            <span class="profile-sub">PM · Chromatics AI</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebarMobile()"></div>
+
+    <!-- Main -->
+    <main class="main-area">
+      <div class="page-content">
+
+        <!-- Page header -->
+        <div class="page-header">
+          <div class="ph-icon"><i class="ph ph-book-open-text"></i></div>
+          <div class="ph-body">
+            <div class="ph-title">PM Skills Cheatsheet</div>
+            <div class="ph-sub">Click any card to copy the Claude skill command to your clipboard. Paste directly into Claude to activate the framework.</div>
+            <div class="ph-meta">
+              <span class="pill pill-lavender"><i class="ph ph-copy"></i> Click to copy</span>
+              <span class="pill pill-sage"><i class="ph ph-magnifying-glass"></i> Live search</span>
+              <span class="pill pill-amber"><i class="ph ph-lightning"></i> 28 skills + 9 commands</span>
+            </div>
+          </div>
+          <div class="ph-right">
+            <div class="stat-pill"><i class="ph ph-stack"></i> ai-claude-pm v0.2.0</div>
+            <div style="font-size:11px;color:var(--ink-4);text-align:right;">Press <span class="kbd">⌘K</span> to focus search</div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar" id="filtersBar">
+          <button class="filter-chip active" data-cat="all" onclick="filterCat('all',this)"><i class="ph ph-squares-four"></i> All <span class="chip-count">37</span></button>
+          <button class="filter-chip" data-cat="core" onclick="filterCat('core',this)"><i class="ph ph-file-text"></i> Core PM <span class="chip-count">6</span></button>
+          <button class="filter-chip" data-cat="strategy" onclick="filterCat('strategy',this)"><i class="ph ph-target"></i> Strategy <span class="chip-count">8</span></button>
+          <button class="filter-chip" data-cat="growth" onclick="filterCat('growth',this)"><i class="ph ph-trend-up"></i> Growth <span class="chip-count">6</span></button>
+          <button class="filter-chip" data-cat="research" onclick="filterCat('research',this)"><i class="ph ph-flask"></i> Research <span class="chip-count">7</span></button>
+          <button class="filter-chip" data-cat="people" onclick="filterCat('people',this)"><i class="ph ph-users"></i> People <span class="chip-count">1</span></button>
+          <button class="filter-chip" data-cat="command" onclick="filterCat('command',this)"><i class="ph ph-terminal"></i> Commands <span class="chip-count">9</span></button>
+          <div class="filter-spacer"></div>
+          <div class="view-toggle">
+            <button class="vtgl active" id="vGrid" onclick="setView('grid')"><i class="ph ph-grid-four"></i> Grid</button>
+            <button class="vtgl" id="vList" onclick="setView('list')"><i class="ph ph-list"></i> List</button>
+          </div>
+        </div>
+
+        <!-- Search result note -->
+        <div class="search-note" id="searchNote" style="display:none;"></div>
+
+        <!-- Skills sections (dynamic) -->
+        <div id="skillsContainer"></div>
+
+        <!-- About -->
+        <div id="about" class="about-box">
+          <div class="about-header">
+            <div class="about-icon"><i class="ph ph-info"></i></div>
+            <span class="about-title">How to use this cheatsheet</span>
+          </div>
+          <div class="about-grid">
+            <div class="about-card copy">
+              <div class="about-card-hd"><i class="ph ph-copy"></i>Copy & paste</div>
+              <div class="about-card-desc">Click any skill card to copy the command to your clipboard, then paste it into Claude chat.</div>
+            </div>
+            <div class="about-card search">
+              <div class="about-card-hd"><i class="ph ph-magnifying-glass"></i>Search anything</div>
+              <div class="about-card-desc">Type any keyword — "roadmap", "JTBD", "pricing", "Nir Eyal" — and matching skills surface instantly.</div>
+            </div>
+            <div class="about-card command">
+              <div class="about-card-hd"><i class="ph ph-terminal"></i>Slash commands</div>
+              <div class="about-card-desc">Commands chain multiple skills into one workflow. Use them when you need a full output, not just a framework.</div>
+            </div>
+          </div>
+          <div class="about-footer">
+            <span>Created by <a href="https://atiqisrak.vercel.app/" target="_blank">Atiq Israk</a></span>
+            <span class="bmc-btn-container" style="display:inline-block; vertical-align:middle;">
+              <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="atiqisrak" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+            </span>
+            <span>Skills based on open-source <a href="https://github.com/pmprompt/claude-plugin-product-management" target="_blank">pmprompt</a></span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scroll to top -->
+  <button class="scroll-top-fab" id="scrollTopFab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="ph ph-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+  <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="atiqisrak" data-description="Support me on Buy me a coffee!" data-message="Thank you for visiting. You can now buy me a coffeee." data-color="#BD5FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+</body>
+</html>
